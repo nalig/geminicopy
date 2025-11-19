@@ -1,0 +1,81 @@
+/* Prevent scrollbars on Gemini/KaTeX math containers */
+.katex,
+.katex-display,
+.katex-html,
+.math-inline,
+.math-block {
+    overflow: visible !important;
+}
+
+/* Hover highlight */
+.gemini-latex-ready {
+    cursor: pointer;
+    position: relative;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+}
+
+.gemini-latex-ready:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+/* Center-bottom Copy label */
+.gemini-latex-ready::after {
+    content: "Copy";
+    position: absolute;
+    left: 50%;
+    bottom: -32px;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    white-space: nowrap;
+    z-index: 99999;
+}
+
+.gemini-latex-ready:hover::after {
+    opacity: 1;
+}
+
+/* Feedback popup */
+.gemini-copy-feedback {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #2ecc71;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    z-index: 999999;
+    opacity: 0;
+    animation: geminiFade 1.5s ease forwards;
+}
+
+@keyframes geminiFade {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
